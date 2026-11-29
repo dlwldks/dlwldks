@@ -20,7 +20,7 @@ B.S. candidate in Artificial Intelligence, Dong-A University (expected February 
 
 ## Product and evaluation evidence
 
-- DO-TODAY: 834 installs, 156K store page views and 99.64% installation success rate (Microsoft Partner Center, six-month view, captured November 26, 2026). These are installation metrics, not active-user counts.
+- DO-TODAY: 890 downloads (Microsoft Store Partner Center, directly checked by the developer on November 29, 2026). Earlier six-month overview (November 26): 834 installs, 156K store page views, 0.54% install conversion and 99.64% installation success. These are not active-user counts.
 - Ward Triage AI: Double DQN, decision tree and MLP comparison on synthetic event combinations; 99.76% mean relaxed accuracy for DQN across two held-out scenario splits. Not clinical validation. Source repository remains private.
 - DOTMAP: mobile travel-record prototype with gesture-driven map rendering and local persistence. Source repository remains private.
 
