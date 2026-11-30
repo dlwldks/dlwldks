@@ -144,3 +144,6 @@ body.detail .deep>h2:first-child{margin-top:46px}
 .deep-source a{color:var(--muted)}
 .deep .evidence-grid{margin-top:16px}
 @media(max-width:760px){.deep-table{font-size:13px}.deep-table td:first-child{white-space:normal}}
+/* v4.3 expired links */
+.work-footer .work-expired{color:var(--muted);font-weight:500;position:relative;z-index:2}
+.detail-note{margin:0 0 14px;font-size:13px;color:var(--muted)}
