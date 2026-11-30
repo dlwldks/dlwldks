@@ -47,3 +47,50 @@
   heads.forEach(h => io.observe(h));
   items[0].classList.add('on');
 })();
+
+// Evidence gallery: justified rows — images in a row share one height, so cards have no empty space.
+(() => {
+  const grids = [...document.querySelectorAll('.evidence-grid')];
+  if (!grids.length) return;
+  const GAP = 16;
+  const ratioOf = fig => {
+    const img = fig.querySelector('img');
+    const w = Number(img?.getAttribute('width')) || img?.naturalWidth || 1;
+    const h = Number(img?.getAttribute('height')) || img?.naturalHeight || 1;
+    return w / h;
+  };
+  grids.forEach(grid => {
+    const figs = [...grid.querySelectorAll(':scope > figure, :scope > .ev-row > figure')];
+    grid.classList.add('justified');
+    const layout = () => {
+      const W = grid.clientWidth;
+      if (!W) return;
+      const minH = W < 600 ? 170 : 300, maxH = W < 600 ? 460 : 560;
+      grid.replaceChildren();
+      let row = [];
+      const flush = () => {
+        if (!row.length) return;
+        const sum = row.reduce((s, f) => s + ratioOf(f), 0);
+        const h = Math.min(maxH, (W - GAP * (row.length - 1)) / sum);
+        const el = document.createElement('div');
+        el.className = 'ev-row' + (row.length === 1 && h >= maxH ? ' single' : '');
+        row.forEach(f => {
+          f.style.flex = `0 0 ${(ratioOf(f) * h).toFixed(1)}px`;
+          el.append(f);
+        });
+        grid.append(el);
+        row = [];
+      };
+      const heightOf = r => (W - GAP * (r.length - 1)) / r.reduce((s, x) => s + ratioOf(x), 0);
+      figs.forEach(f => {
+        if (row.length && heightOf([...row, f]) < minH) flush();
+        row.push(f);
+        if (heightOf(row) <= minH * 1.25 || row.length === 4) flush();
+      });
+      flush();
+    };
+    layout();
+    let t;
+    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(layout, 120); });
+  });
+})();

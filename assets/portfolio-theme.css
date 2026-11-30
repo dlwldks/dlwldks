@@ -122,3 +122,11 @@ body.detail .viz{padding:24px 26px}
 @media(max-width:760px){.value-line{grid-template-columns:1fr}.work-thumb{margin:-17px -17px 14px;height:160px}}
 @media(max-width:480px){body.detail .metrics:has(.tile:nth-child(2)){gap:0}body.detail .metrics .tile{border-left:0;border-top:1px solid var(--line)}body.detail .metrics .tile:nth-child(-n+2){border-top:0}body.detail .metrics .tile:nth-child(even){border-left:1px solid var(--line)}}
 @media(max-width:760px){.g-node.group text{font-size:11.5px}.g-node .g-sub{font-size:9.5px}}
+/* v4.1 — justified evidence gallery */
+.evidence-grid.justified{display:flex;flex-direction:column;gap:16px}
+.evidence-grid.justified .ev-row{display:flex;gap:16px;align-items:stretch}
+.evidence-grid.justified figure{margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.evidence-grid.justified figure a{display:block;line-height:0;background:var(--soft)}
+.evidence-grid.justified img{width:100%;height:auto;max-height:none;border-radius:0;object-fit:cover}
+.evidence-grid.justified figcaption{font-size:12.5px;color:var(--muted);margin:0;padding:10px 14px 12px;border-top:1px solid var(--line);line-height:1.5}
+.evidence-grid.justified .ev-row.single{justify-content:center}
