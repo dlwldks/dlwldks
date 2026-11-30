@@ -4,7 +4,7 @@
  const projects=new Map(data.map(p=>[p.id,p])); const groupById=new Map(groups.flatMap(g=>g.ids.map(id=>[id,g])));
  const svg=document.querySelector('#career-graph'), edgeLayer=document.querySelector('#graph-edges'), nodeLayer=document.querySelector('#graph-nodes');
  const ns='http://www.w3.org/2000/svg'; const narrow=matchMedia('(max-width:760px)');
- const labels={1:'RSM Calibration',2:'Ward Triage',3:'CV Segmentation',4:'Weather MOS',5:'TAS / LOGOS',7:'MCP_MAKE',10:'CV Lab',11:'NGL Internship',17:'ESG Platform',21:'DCASE',23:'LG AIMERS',25:'광안리 넥스트 모닝 패스',26:'자율주행 자동차'};
+ const labels={1:'RSM Calibration',2:'Ward Triage',3:'CV Segmentation',4:'Weather MOS',5:'TAS / LOGOS',7:'MCP_MAKE',10:'CV 실습 과제',11:'NGL Internship',17:'ESG Platform',21:'DCASE',23:'LG AIMERS',25:'광안리 넥스트 모닝 패스',26:'자율주행 자동차'};
  // The following connections describe shared technologies or research themes, not runtime dependencies.
  const relations=[[1,3,'영상 분할'],[4,7,'기상 예측·평가 연구 연계'],[5,22,'법령 기반 RAG (AUTORAG는 기획)'],[11,10,'객체 탐지'],[6,14,'LLM API 응용'],[12,13,'SQLite 로컬 저장'],[2,8,'우선순위 기반 의사결정']];
  let selection='core'; const nodes=new Map();
