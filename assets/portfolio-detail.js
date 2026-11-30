@@ -3,7 +3,7 @@
 (() => {
   const main = document.querySelector('body.detail main');
   if (!main) return;
-  const heads = [...main.querySelectorAll(':scope > h2, :scope > section > h2')];
+  const heads = [...main.querySelectorAll(':scope > h2, :scope > section > h2, :scope > .deep > h2')];
   if (!heads.length) return;
   const aside = document.createElement('aside');
   aside.className = 'detail-aside';
